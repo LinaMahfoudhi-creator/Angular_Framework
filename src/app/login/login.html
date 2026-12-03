@@ -1,0 +1,73 @@
+<h3>Authentification</h3>
+
+<form (submit)="envoyer(); $event.preventDefault()">
+
+  <div class="mb-3">
+
+  <label for="email" class="form-label">
+    Email
+  </label>
+
+  <input
+    type="email"
+    id="email"
+    class="form-control"
+    [formField]="loginForm.email"
+    [class.is-invalid]="
+      loginForm.email().invalid() &&
+      (loginForm.email().touched() || loginForm.email().dirty())
+    "
+  />
+
+  @if (
+  loginForm.email().invalid() &&
+  (loginForm.email().touched() || loginForm.email().dirty())
+) {
+
+  <div class="invalid-feedback d-block">
+
+    @if (loginForm.email().errors().some(e => e.kind === 'required')) {
+      L'adresse email est obligatoire.
+    }
+    @else if (loginForm.email().errors().some(e => e.kind === 'email')) {
+      L'adresse email n'est pas valide.
+    }
+    @else if (loginForm.email().errors().some(e => e.kind === 'blacklistedEmail')) {
+      Cette adresse email est interdite.
+    }
+
+  </div>
+}
+
+    </div>
+
+  <!-- Password -->
+  <div class="mb-3">
+
+    <label for="password" class="form-label">
+      Password
+    </label>
+
+    <input
+      type="password"
+      id="password"
+      class="form-control"
+      [formField]="loginForm.password"
+      [class.is-invalid]="
+        loginForm.password().invalid() &&
+        (loginForm.password().touched() || loginForm.password().dirty())
+      "
+    />
+
+  </div>
+
+  <!-- Submit -->
+  <button
+    type="submit"
+    class="btn btn-primary"
+    [disabled]="loginForm().invalid()"
+  >
+    Envoyer
+  </button>
+
+</form>

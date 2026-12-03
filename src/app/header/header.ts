@@ -11,6 +11,7 @@ export class Header {
   liens = [
     { chemin: '/cv', label: 'CV' },
     { chemin: '/color', label: 'Color', queryParams: { couleur: 'lightblue' } },
+    { chemin: '/login', label: 'Login' },
     { chemin: '/todo', label: 'Todo' },
     { chemin: '/week-todo', label: 'Week Todo' },
     { chemin: '/ttc', label: 'TTC' },
