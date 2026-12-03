@@ -1,9 +1,10 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable, computed, effect, inject, resource, untracked } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { Cv } from './cv';
 import { FAKE_CVS } from './fake-cvs';
 import { ToastService } from './toast.service';
+import { AuthService } from './auth.service';
 
 const API_URL = 'https://apilb.tridevs.net/api/personnes';
 const token = '?access_token=0skEDuipgVsrHi9GviFpcKCTl6FaWukjNFLb4VBd9zsyBYUFT5kbN3hXYeISZdby';
@@ -11,6 +12,8 @@ const token = '?access_token=0skEDuipgVsrHi9GviFpcKCTl6FaWukjNFLb4VBd9zsyBYUFT5k
 export class CvService {
   private http = inject(HttpClient);
   private toast = inject(ToastService);
+  private auth = inject(AuthService);
+
 
   // sans `params`, le loader s'exécute une seule fois (et à chaque reload())
   private cvsResource = resource({
@@ -51,15 +54,7 @@ export class CvService {
 
   // renvoie l'Observable : c'est l'appelant qui s'y inscrit
   deleteCv(id: number) {
-    return this.http.delete(`${API_URL}/${id}${token}`).subscribe({
-      next: () => {
-        this.toast.show('CV supprimé avec succès', 'success');
-        this.reload();
-      },
-      error: (err) => {
-        console.error(err);
-        this.toast.show("Problème de connexion à l'API : suppression impossible.", 'danger');
-      },
-    });
+    const headers = new HttpHeaders().set('Authorization', this.auth.token() ?? '');
+    return this.http.delete(`${API_URL}/${id}`, { headers });
   }
 }

@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 
 import {
   form,
@@ -11,6 +11,9 @@ import {
 } from '@angular/forms/signals';
 
 import { Credentials } from '../credentials';
+import { AuthService } from '../auth.service';
+import { Router } from 'express';
+import { ToastService } from '../toast.service';
 
 const BLACKLISTED_EMAILS = [
   'admin@gmail.com',
@@ -67,22 +70,31 @@ export class Login {
     password: ''
   });
 
+  private auth = inject(AuthService);
+  private router = inject(Router);
+  private toast = inject(ToastService);
+
+  envoyer() {
+    if (this.loginForm().invalid()) return;
+
+    this.auth.login(this.credentials()).subscribe({
+      next: () => {
+        this.toast.show('Connexion réussie', 'success');
+        this.router.navigate(['/cv']);
+      },
+      error: (err) => {
+        console.error(err);
+        this.toast.show(
+          err.status === 401 ? 'Email ou mot de passe incorrect.' : 'Connexion impossible.',
+          'danger',
+        );
+      },
+    });
+  }
+
   // 2. Create the form
   protected readonly loginForm = form(
     this.credentials,
     credentialsSchema
   );
-
-  // 3. Submit
-  envoyer() {
-
-    if (this.loginForm().invalid()) {
-      return;
-    }
-
-    console.log(
-      'Formulaire valide, email :',
-      this.credentials().email
-    );
-  }
 }
