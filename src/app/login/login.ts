@@ -12,7 +12,7 @@ import {
 
 import { Credentials } from '../credentials';
 import { AuthService } from '../auth.service';
-import { Router } from 'express';
+import { Router } from '@angular/router';
 import { ToastService } from '../toast.service';
 
 const BLACKLISTED_EMAILS = [

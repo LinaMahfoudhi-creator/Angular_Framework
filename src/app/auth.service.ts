@@ -5,8 +5,7 @@ import { tap } from 'rxjs';
 import { Credentials } from './credentials';
 
 const LOGIN_URL = 'https://apilb.tridevs.net/api/Users/login';
-const TOKEN_KEY = '0skEDuipgVsrHi9GviFpcKCTl6FaWukjNFLb4VBd9zsyBYUFT5kbN3hXYeISZdby';
-
+const TOKEN_KEY = 'token';
 export interface LoginResponse {
   id: string; // le token
   ttl: number;
@@ -39,4 +38,8 @@ export class AuthService {
     if (this.isBrowser) localStorage.removeItem(TOKEN_KEY);
     this.tokenSignal.set(null);
   }
+
+  getToken(): string | null {
+  return this.tokenSignal();
+}
 }
