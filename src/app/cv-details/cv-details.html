@@ -1,0 +1,28 @@
+@if (cvResource.isLoading()) {
+  <div class="text-center py-5">
+    <div class="spinner-border text-primary" role="status"></div>
+  </div>
+} @else if (cv(); as c) {
+  <div class="mx-auto" style="max-width: 600px">
+    <h4>Cv {{ c.firstname }} {{ c.name }}</h4>
+
+    <div class="text-center my-3">
+      <img [src]="c.path" [alt]="c.firstname" width="140" height="140" class="rounded-circle object-fit-cover" />
+    </div>
+
+    <h5>Informations</h5>
+    <ul class="list-group mb-3">
+      <li class="list-group-item"><strong>Name</strong> {{ c.name }}</li>
+      <li class="list-group-item"><strong>Firstname</strong> {{ c.firstname }}</li>
+      <li class="list-group-item"><strong>Job</strong> {{ c.job }}</li>
+      <li class="list-group-item"><strong>Age</strong> {{ c.age }}</li>
+      <li class="list-group-item"><strong>Cin</strong> {{ c.cin }}</li>
+    </ul>
+
+    <div class="text-center">
+      <button class="btn btn-danger" (click)="supprimer()">Supprimer</button>
+    </div>
+  </div>
+} @else {
+  <p class="text-center text-muted">Ce CV n'existe pas.</p>
+}

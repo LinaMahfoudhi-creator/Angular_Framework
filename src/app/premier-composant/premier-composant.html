@@ -1,9 +1,10 @@
-<p>premier-composant works!</p>
+<input #couleurInput type="text" class="form-control"
+       [value]="couleur()"
+       (input)="couleur.set(couleurInput.value)" />
 
-<input type="text" [(ngModel)]="couleur" placeholder="Écrivez une couleur (red, #ff0000...)" />
+<button class="btn btn-dark mt-2"
+        (click)="couleur.set(defaut); couleurInput.value = defaut">
+  Reset color
+</button>
 
-<button (click)="reinitialiser()">Réinitialiser</button>
-
-<div class="conteneur" [style.background-color]="couleur">
-  Cette div change de couleur
-</div>
+<div class="conteneur" [style.backgroundColor]="couleur()"></div>

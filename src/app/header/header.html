@@ -1,0 +1,13 @@
+<nav class="navbar navbar-expand bg-body-tertiary px-3 mb-3">
+  <a class="navbar-brand" routerLink="/">Cv Tech</a>
+  <ul class="navbar-nav">
+    @for (lien of liens; track lien.chemin) {
+      <li class="nav-item">
+        <a class="nav-link" [routerLink]="lien.chemin" [queryParams]="lien.queryParams"
+   routerLinkActive="active fw-bold">
+  {{ lien.label }}
+</a>
+      </li>
+    }
+  </ul>
+</nav>

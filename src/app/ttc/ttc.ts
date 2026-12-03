@@ -16,11 +16,11 @@ export class Ttc {
   prixUnitaireTTC = computed(() => this.prixHT() * (1 + this.tva() / 100));
 
   tauxRemise = computed(() => {
-    const q = this.quantite();
-    if (q > 15) return 0.3;
-    if (q > 10) return 0.2;
-    return 0;
-  });
+  const q = this.quantite();
+  if (q > 15) return 0.3;
+  if (q >= 10) return 0.2;
+  return 0;
+});
 
   remise = computed(() => this.prixUnitaireTTC() * this.quantite() * this.tauxRemise());
 

@@ -1,9 +1,9 @@
 <div class="d-flex flex-column gap-2">
-  @for (cv of cvs(); track cv.id) {
+  @for (cv of cvs(); track cv.id; let i = $index) {
     <app-cv-item
       [cv]="cv"
+      [couleur]="i % 2 === 0 ? '#e9ecef' : '#cfe2ff'"
       [actif]="cv.id === selectedId()"
-      (selected)="selected.emit($event)"
-    />
+      (selected)="selected.emit($event)" />
   }
 </div>

@@ -2,12 +2,20 @@
   <div class="container">
     <div class="row g-3">
       <div class="col-md-5">
-        <app-cv-list
-          [cvs]="cvs()"
-          [selectedId]="selectedCv()?.id ?? null"
-          (selected)="onSelect($event)"
-        />
+        @if (loading()) {
+          <div class="text-center py-5">
+            <div class="spinner-border text-primary" role="status"></div>
+            <p class="text-muted mt-2">Chargement des CVs...</p>
+          </div>
+        } @else {
+          <app-cv-list
+            [cvs]="cvs()"
+            [selectedId]="selectedCv()?.id ?? null"
+            (selected)="onSelect($event)"
+          />
+        }
       </div>
+
       <div class="col-md-7">
         <app-cv-detail [cv]="selectedCv()" />
       </div>

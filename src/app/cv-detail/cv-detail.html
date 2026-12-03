@@ -33,7 +33,7 @@
           <button class="btn btn-primary me-2" (click)="embaucher(c)" [disabled]="estEmbauche(c.id)">
             embaucher
           </button>
-          <button class="btn btn-dark">détails</button>
+          <button class="btn btn-dark" [routerLink]="['/cv', c.id]">détails</button>
         </div>
       </div>
 

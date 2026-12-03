@@ -8,6 +8,7 @@ import { Cv } from '../cv';
 export class CvItem {
   cv = input.required<Cv>();
   actif = input(false);
+  couleur = input('white');
   selected = output<Cv>();
 
   select() {

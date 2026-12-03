@@ -30,4 +30,8 @@ export class EmbaucheService {
       this.toast.show('Attention : le budget a été dépassé !', 'danger');
     }
   }
+
+  retirer(id: number) {
+    this.embauchesSignal.update((l) => l.filter((cv) => cv.id !== id));
+  }
 }

@@ -14,6 +14,7 @@ export class CvPage {
   private cvService = inject(CvService);
 
   cvs = this.cvService.cvs;
+  loading = this.cvService.loading;
   selectedCv = signal<Cv | null>(null);
 
   onSelect(cv: Cv) {
